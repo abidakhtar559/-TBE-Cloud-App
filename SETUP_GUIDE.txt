@@ -1,0 +1,49 @@
+THE BOOK EMPORIUM — CLOUD APP SETUP
+===================================
+
+IMPORTANT
+This is an installable PWA project. It installs on Android and on supported
+desktop browsers (Chrome/Edge). Both devices use the same Supabase cloud
+database after setup. It is not yet published in Google Play Store or Microsoft
+Store, and this project does not contain a signed Android APK.
+
+STEP 1 — Create the cloud database
+1. Open https://supabase.com and create a free project.
+2. Save your database password safely.
+3. In Supabase, open SQL Editor > New query.
+4. Paste all of supabase_schema.sql and click Run.
+5. Open Project Settings > API. Copy Project URL and anon/public key.
+
+STEP 2 — Connect the app
+1. Open config.js in a text editor.
+2. Replace PASTE_YOUR_SUPABASE_PROJECT_URL with your Project URL.
+3. Replace PASTE_YOUR_SUPABASE_ANON_KEY with your anon/public key.
+4. Save config.js.
+Never use or paste the service_role key into this app.
+
+STEP 3 — Publish securely (HTTPS required for installation)
+Upload all project files and folders to a static HTTPS host such as Netlify,
+Cloudflare Pages, or your own HTTPS web hosting. Keep the folder structure.
+The app needs internet to sign in and sync cloud data.
+
+STEP 4 — Install
+Android: Open the deployed HTTPS address in Chrome > menu (three dots) >
+Install app / Add to Home screen.
+Laptop: Open the same HTTPS address in Chrome or Edge > Install icon in
+the address bar, or browser menu > Install this site as an app.
+
+STEP 5 — Use on both devices
+Create your account once using Create account. If email confirmation is
+enabled, confirm the email. Sign in with the same email/password on both
+devices. Your stock and invoices are linked to that account.
+
+IMPORTANT BUSINESS NOTES
+- Verify GSTIN, business address and email in Settings before issuing invoices.
+- The sample invoice currently prints quantities, particulars, rate, full amount,
+  net amount and total. GST/tax breakup, discount, HSN and e-invoice/e-way bill
+  are not implemented.
+- Stock deduction happens atomically in the cloud database when the invoice
+  is saved. If stock is insufficient, the invoice is rejected.
+- Back up your records regularly. Do not share your login.
+- This project is a working starter app; hosting and Supabase configuration
+  are required before the app can be used as a live cloud service.

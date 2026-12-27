@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153c69"><meta name="description" content="The Book Emporium cloud billing and stock app">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg">
+<title>The Book Emporium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>THE BOOK EMPORIUM</h1><small>Cloud Billing & Stock</small></div><span id="cloudStatus" class="status">Not connected</span></header>
+<main>
+<section id="auth" class="card auth">
+<h2>Sign in to your shop</h2><p class="muted">Use the same login on your mobile and laptop to share stock and bills.</p>
+<label>Email<input id="email" type="email" autocomplete="username" placeholder="you@example.com"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+<div class="actions"><button id="signIn" class="primary">Sign in</button><button id="signUp">Create account</button></div>
+<p id="authMsg" class="message"></p>
+</section>
+<div id="app" class="hidden">
+<nav>
+<button data-page="dashboard" class="active">Dashboard</button><button data-page="stock">Stock</button><button data-page="billing">New Bill</button><button data-page="history">Bill History</button><button data-page="settings">Settings</button>
+<button id="signOut" class="logout">Sign out</button>
+</nav>
+<section id="dashboard" class="page">
+<div class="stats"><article class="stat"><span>Book titles</span><b id="countTitles">0</b></article><article class="stat"><span>Units in stock</span><b id="countUnits">0</b></article><article class="stat"><span>Total bills</span><b id="countBills">0</b></article><article class="stat"><span>Sales total</span><b id="countSales">₹0.00</b></article></div>
+<div class="card"><h2>Low stock (5 or less)</h2><div id="lowStock">Loading…</div></div>
+</section>
+<section id="stock" class="page hidden">
+<div class="card"><h2>Add book / add stock</h2><div class="formgrid">
+<label>Book / Particular *<input id="bookName" placeholder="Book name"></label>
+<label>Company / Publisher<input id="company" placeholder="Publisher"></label>
+<label>Quantity to add *<input id="quantity" type="number" min="0" step="1" value="0"></label>
+<label>Sale rate (₹) *<input id="rate" type="number" min="0" step=".01" value="0"></label></div>
+<button id="saveStock" class="primary">Save stock</button><p class="muted">If a book already exists, the quantity is added to its stock.</p></div>
+<div class="card"><h2>Inventory</h2><input id="stockSearch" placeholder="Search book or publisher"><div class="tablewrap"><table><thead><tr><th>Book</th><th>Company</th><th>Stock</th><th>Rate</th><th>Add</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+</section>
+<section id="billing" class="page hidden">
+<div class="card">
+<h2>Create tax invoice</h2><div class="formgrid">
+<label>Invoice number<input id="invoiceNo" readonly></label><label>Date<input id="invoiceDate" type="date"></label>
+<label class="wide">M/s. Customer / Party name *<input id="party" placeholder="Type any customer name"></label>
+</div>
+<h3>Items</h3><div class="tablewrap"><table><thead><tr><th>Qty</th><th>Particulars</th><th>Rate ₹</th><th>Full Amount ₹</th><th>Net Amount ₹</th><th></th></tr></thead><tbody id="billItems"></tbody></table></div>
+<button id="addLine" class="soft">＋ Add item</button>
+<div class="grand"><strong>Grand Total</strong><strong id="grandTotal">₹0.00</strong></div>
+<div class="actions"><button id="saveBill" class="primary">Save & Print Bill</button><button id="clearBill" class="soft">Clear</button></div>
+<p class="muted">Select a book from inventory to deduct stock automatically. Items not in inventory are treated as non-stock items.</p>
+</div>
+<div id="printArea" class="card hidden"></div>
+</section>
+<section id="history" class="page hidden">
+<div class="card"><h2>Bill history</h2><div class="tablewrap"><table><thead><tr><th>Bill No.</th><th>Date</th><th>Customer</th><th>Amount</th><th></th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+</section>
+<section id="settings" class="page hidden">
+<div class="card"><h2>Invoice business details</h2><div class="formgrid">
+<label>Business name<input id="bizName"></label><label>GSTIN<input id="gstin"></label>
+<label class="wide">Address<input id="address"></label><label class="wide">Email<input id="bizEmail"></label></div>
+<button id="saveSettings" class="primary">Save settings</button>
+</div>
+<div class="card"><h2>Cloud data</h2><p>Data is stored in your Supabase cloud project. Sign in with the same account on both devices. Export backups regularly.</p><button id="exportCsv" class="soft">Export stock CSV</button></div>
+</section>
+</div>
+</main>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
